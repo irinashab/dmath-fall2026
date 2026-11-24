@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Fall 2026 Discrete Math">
+  <title>Discrete Mathematics – Final Exam Study and Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; }
+    h1 { text-align: center; }
+    li { margin-block: .65rem; }
+    details { margin-block: .8rem; padding: .5rem .8rem; border: 1px solid #888; border-radius: 4px; }
+    summary { cursor: pointer; font-weight: bold; }
+    mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding-block: .25rem; }
+    @media print {
+      #navigation-placeholder, #footer-placeholder, .back-to-top { display: none; }
+      body { max-width: none; padding: 0; color: #000; background: #fff; }
+      html { filter: none !important; }
+      h2, h3, summary { break-after: avoid; }
+      details { break-inside: avoid; }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/style.css">
+ <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body id="top">
+  <header>
+    <h1>Final Exam: Study Guide and Practice</h1>
+    
+     </header>
+  <div id="navigation-placeholder"></div>
+
+  <main>
+
+<section aria-labelledby="prepare">
+<h2 id="prepare">Preparing for the final</h2>
+<p><strong>Review the examples and exercises from the lectures.</strong> Rework examples without looking at the solutions, then attempt exercises on your own. Explain why a method works, rather than memorizing a formula or a drawing. Review the feedback on your problem sets, especially places where an explanation was missing.</p>
+<p>The final is a <strong>100-minute, in-class exam</strong>. No calculators are allowed, and an instructor-provided reference sheet is permitted. Counting answers may be left as exact expressions involving powers, factorials, or binomial coefficients.</p>
+<p>This guide covers the agreed final-exam topics: <strong>degrees and edges, graph isomorphism, subgraphs and binary counting, relations, predicate logic, and counting.</strong> The practice questions vary in format and difficulty. They are a review collection, not a prediction of the exam questions or its organization.</p>
+<nav aria-label="Study guide sections"><p><a href="#review">Topic review</a> · <a href="#practice">Practice problems</a> · <a href="#solutions">Solutions</a></p></nav>
+</section>
+<section aria-labelledby="review">
+<h2 id="review">What to know and be able to do</h2>
+<p>Unless stated otherwise, graphs in this guide are finite, simple, and undirected: no loops and no multiple edges. Crossings in a drawing are not vertices unless marked as vertices.</p>
+<h3>1. Degrees and edges</h3>
+<ul>
+<li>The degree of a vertex is the number of edges incident to it. An isolated vertex has degree 0.</li>
+<li>The handshake lemma says \(\sum_{v\in V}\deg(v)=2|E|\): each edge contributes once at each endpoint.</li>
+<li>In a simple graph on \(n\) vertices, each degree is between 0 and \(n-1\). The degree sum is even, and the number of odd-degree vertices is even.</li>
+<li>These conditions are necessary, but not sufficient. To establish that a degree sequence is possible, construct a graph; to disprove it, identify a contradiction. Check that your drawing has exactly the requested degrees.</li>
+</ul>
+<h3>2. Graph isomorphism</h3>
+<p>An isomorphism from \(G\) to \(H\) is a bijection \(f:V(G)\to V(H)\) such that, for all vertices \(u,v\),
+\[\{u,v\}\in E(G)\quad\Longleftrightarrow\quad\{f(u),f(v)\}\in E(H).\]</p>
+<ul>
+<li>To prove isomorphism, specify the image of every vertex and verify that adjacency is preserved in both directions. For finite graphs, showing that a bijection maps the edge set exactly onto the other edge set is sufficient.</li>
+<li>To disprove isomorphism, use an invariant: numbers of vertices or edges, degree sequence, connectedness, or the presence of a cycle of a particular length.</li>
+<li>Matching invariants do not by themselves prove isomorphism. Different-looking drawings can represent the same graph; similar-looking drawings can represent different graphs.</li>
+</ul>
+<h3>3. Subgraphs and binary counting</h3>
+<ul>
+<li>A subgraph selects vertices and edges from the original graph; every selected edge must have both endpoints among the selected vertices.</li>
+<li>If the entire vertex set is retained and the original graph has \(m\) edges, each edge can be included or omitted independently. There are \(2^m\) such subgraphs, or \(\binom mk\) with exactly \(k\) edges.</li>
+<li>Order the available edges to encode a subgraph as a binary string. State what 0 and 1 mean and retain isolated vertices in drawings.</li>
+<li>A fixed vertex set with arbitrary selected edges is different from an <em>induced</em> subgraph, which must retain every original edge whose endpoints are selected.</li>
+<li>Different edge sets count as different labeled subgraphs, even if the resulting graphs are isomorphic.</li>
+</ul>
+<h3>4. Relations</h3>
+<p>For a relation \(R\) on a set \(A\):</p>
+<ul>
+<li><strong>Reflexive:</strong> \(xRx\) for every \(x\in A\).</li>
+<li><strong>Symmetric:</strong> for every \(x,y\in A\), \(xRy\) implies \(yRx\).</li>
+<li><strong>Transitive:</strong> for every \(x,y,z\in A\), \(xRy\) and \(yRz\) imply \(xRz\).</li>
+</ul>
+<p>For a property that holds, justify it for all relevant elements. For one that fails, give a specific counterexample. For transitivity, identify two pairs that are present and the required third pair that is absent. The elements \(x,y,z\) need not be distinct. Symmetry and transitivity do not imply one another.</p>
+<h3>5. Predicate logic</h3>
+<ul>
+<li>State the universe. For graph questions here, quantified variables range over vertices and \(E(x,y)\) means adjacency.</li>
+<li>Use \(\forall\) for “every” and \(\exists\) for “there is.” Quantifier order matters: \(\forall x\exists y\) allows a different choice of \(y\) for each \(x\).</li>
+<li>Use conjunctions to combine conditions on a witness. For “every object satisfying P also satisfies Q,” use an implication.</li>
+<li>Make distinctness conditions explicit when several distinct vertices are required. Check that every variable is quantified.</li>
+<li>One example can establish an existential claim or disprove a universal claim; examples alone cannot prove a universal claim.</li>
+</ul>
+<h3>6. Counting</h3>
+<ul>
+<li><strong>Addition:</strong> add counts of disjoint cases. <strong>Multiplication:</strong> multiply the numbers of choices in successive stages, provided each count applies for every earlier choice.</li>
+<li>For \(0\le r\le n\), \(P(n,r)=n!/(n-r)!\) counts ordered selections without repetition, and \(\binom nr=n!/[r!(n-r)!]\) counts unordered selections. Also, \(0!=1\).</li>
+<li>Distinguish selecting a group from assigning roles. State whether repetition is allowed and explain each factor.</li>
+<li><strong>Complement:</strong> desired outcomes = all outcomes − excluded outcomes.</li>
+</ul>
+<p>For finite sets:</p>
+\[|A\cup B|=|A|+|B|-|A\cap B|.\]
+\[\begin{aligned}|A\cup B\cup C|={}&|A|+|B|+|C|\\&-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|.\end{aligned}\]
+<p>Pairwise intersections include elements belonging to all three sets. Such an element is counted three times and subtracted three times, so the triple intersection must be added back once.</p>
+</section>
+<section aria-labelledby="practice">
+<h2 id="practice">Practice problems</h2>
+<p>Work on paper before opening the solutions. Label vertices in every graph drawing, show reasoning, and check your constructions against the stated conditions.</p>
+<h3>Degrees and edges</h3>
+<ol>
+<li id="p1">A graph has eight vertices, each of degree 3. How many edges does it have? Draw an example. Then explain why no graph can have exactly three vertices of odd degree.</li>
+<li id="p2">A student says: “The sequence \(3,3,1,1\) is a degree sequence of a simple graph because its sum is even and no entry exceeds 3.” Is the conclusion correct? Explain. Then construct a graph with degree sequence \(2,2,1,1\).</li>
+</ol>
+<h3>Isomorphism</h3>
+<ol start="3">
+<li id="p3">Let \(G\) have vertices \(\{a,b,c,d\}\) and edges \(\{a,b\},\{b,c\},\{c,d\},\{d,a\}\). Let \(H\) have vertices \(\{1,2,3,4\}\) and edges \(\{1,2\},\{1,4\},\{3,2\},\{3,4\}\). Give an isomorphism and verify it. Then give a different bijection between the vertex sets that is <em>not</em> an isomorphism, identifying an edge it fails to preserve.</li>
+<li id="p4">Two graphs each have four vertices and three edges. One is a path through all four vertices; the other is a star with one center and three leaves. Explain why they are not isomorphic. What does this show about using vertex and edge counts to test isomorphism?</li>
+</ol>
+<h3>Subgraphs and binary strings</h3>
+<ol start="5">
+<li id="p5">A path has vertices \(a,b,c,d\) and edges \(e_1=\{a,b\}, e_2=\{b,c\}, e_3=\{c,d\}\). Retain all four vertices. Use 1 for an included edge and 0 for an omitted edge, in the order \(e_1,e_2,e_3\).
+<ol type="a"><li>Draw the subgraphs encoded by 010 and 101, labeling all vertices.</li><li>How many edge-subgraphs have exactly two edges? How many have at least one edge? Explain.</li><li>Are the subgraphs in part (a) isomorphic? Explain.</li></ol></li>
+<li id="p6">A cycle has edges \(\{a,b\},\{b,c\},\{c,d\},\{d,a\}\). Fix the vertex set \(\{a,b,c\}\). List the possible edge sets of subgraphs with exactly this vertex set. Which one is the induced subgraph? Why is it incorrect to use \(2^4\) here?</li>
+</ol>
+<h3>Relations</h3>
+<ol start="7">
+<li id="p7">On \(A=\{0,1,2\}\), define \(xRy\) if \(x\le y\). List all ordered pairs. Determine whether \(R\) is reflexive, symmetric, and transitive. Justify each conclusion.</li>
+<li id="p8">On \(A=\{a,b,c\}\), define \(xSy\) if \(x\ne y\). Determine whether \(S\) is reflexive, symmetric, and transitive. In checking transitivity, may the first and third elements be equal? Explain with specific elements.</li>
+</ol>
+<h3>Predicate logic</h3>
+<p>In Problems 9–10, all quantified variables range over the vertices of a simple undirected graph, and \(E(x,y)\) means adjacency.</p>
+<ol start="9">
+<li id="p9">Translate into predicate logic:
+<ol type="a"><li>There is a vertex adjacent to every other vertex.</li><li>No vertex is isolated.</li></ol>
+Explain the difference between the two statements, and give a graph for which the second is true but the first is false.</li>
+<li id="p10">A student proposes \(\exists x\exists y\,\neg E(x,y)\) as a translation of “There are two distinct vertices that are not adjacent.” Explain the problem and correct the formula. Give a graph where the proposed formula is true but the intended statement is false.</li>
+</ol>
+<h3>Counting</h3>
+<ol start="11">
+<li id="p11">Six students are available for a delegation of three. Two different members of the delegation will be designated spokesperson and recorder.
+<ol type="a"><li>Count outcomes by choosing the delegation first and then assigning roles.</li><li>Count the same outcomes by choosing the two role-holders first.</li><li>Explain why your expressions must agree.</li></ol></li>
+<li id="p12">How many integers from 1 through 60, inclusive, are divisible by 4 or 6? How many are divisible by neither? Explain how you count the intersection.</li>
+<li id="p13">How many length-four strings over the alphabet \(\{0,1,2\}\) contain each of the three symbols at least once? Repetition is allowed. Use inclusion–exclusion, defining the sets you use. You may leave your answer as an expression.</li>
+<li id="p14">A shelf has five distinct novels and three distinct biographies. Choose two novels and one biography, then arrange the three chosen books in a row. How many outcomes are possible? Why would the answer change if only the chosen collection mattered?</li>
+</ol>
+</section>
+<section aria-labelledby="solutions">
+<h2 id="solutions">Solutions for checking your work</h2>
+<p>Try each question before opening its solution. Other correct constructions and explanations are possible.</p>
+<details><summary>1. Degrees and parity</summary><p>The degree sum is \(8\cdot3=24\), so there are \(24/2=12\) edges. One example is two disjoint cycles \(a-b-c-d-a\) and \(e-f-g-h-e\), together with edges \(\{a,e\},\{b,f\},\{c,g\},\{d,h\}\); each vertex has degree 3. A sum with exactly three odd terms and all other terms even would be odd, contradicting the even degree sum \(2|E|\).</p></details>
+<details><summary>2. Necessary conditions are not sufficient</summary><p>The claimed sequence is impossible. Each degree-3 vertex must connect to every other vertex, forcing each of the remaining vertices to have at least degree 2, not 1. For \(2,2,1,1\), the path \(a-b-c-d\) works: \(b,c\) have degree 2 and \(a,d\) have degree 1.</p></details>
+<details><summary>3. Verifying a map</summary><p>Use \(f(a)=1,f(b)=2,f(c)=3,f(d)=4\). It is a bijection; the images of the four edges are exactly \(\{1,2\},\{2,3\},\{3,4\},\{4,1\}\), the edge set of \(H\). A failing bijection is \(a\mapsto1,b\mapsto3,c\mapsto2,d\mapsto4\): the edge \(\{a,b\}\) maps to the nonedge \(\{1,3\}\).</p></details>
+<details><summary>4. A distinguishing invariant</summary><p>The path has degree sequence \(2,2,1,1\), while the star has \(3,1,1,1\). Isomorphisms preserve degrees, so the graphs are not isomorphic. Equal vertex and edge counts are necessary but not sufficient.</p></details>
+<details><summary>5. Encoding subgraphs</summary><p>010 retains only \(\{b,c\}\), with \(a,d\) isolated. 101 retains \(\{a,b\}\) and \(\{c,d\}\), with no isolated vertices. There are \(\binom32=3\) subgraphs with exactly two edges, and \(2^3-1=7\) with at least one edge. The two encoded graphs are not isomorphic: they have different numbers of edges (and different numbers of isolated vertices).</p></details>
+<details><summary>6. Fixing the vertex set</summary><p>The possible edge sets are \(\varnothing\), \(\{\{a,b\}\}\), \(\{\{b,c\}\}\), and \(\{\{a,b\},\{b,c\}\}\). Only the last is induced. Edges incident to \(d\) are unavailable because \(d\) is not selected. There are only two available edges, so the count is \(2^2=4\).</p></details>
+<details><summary>7. The order relation</summary><p>\(R=\{(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)\}\). It is reflexive since \(x\le x\) for every \(x\). It is not symmetric: \(0R1\) but not \(1R0\). It is transitive since \(x\le y\) and \(y\le z\) imply \(x\le z\).</p></details>
+<details><summary>8. Inequality as a relation</summary><p>It is not reflexive, since, for example, \(aSa\) is false. It is symmetric, since \(x\ne y\) implies \(y\ne x\). It is not transitive: \(aSb\) and \(bSa\), but not \(aSa\). The first and third elements may indeed be equal; the definition of transitivity does not require distinct elements.</p></details>
+<details><summary>9. Quantifier order</summary><p>(a) \(\exists x\forall y\,(y\ne x\rightarrow E(x,y))\).</p><p>(b) \(\forall x\exists y\,(y\ne x\land E(x,y))\).</p><p>Part (a) requires one vertex connected to all others. Part (b) merely requires every vertex to have some neighbor; the neighbor may depend on the vertex. A four-vertex cycle satisfies (b) but not (a), because each vertex has two neighbors rather than three.</p></details>
+<details><summary>10. Distinctness matters</summary><p>The student allows \(x=y\). In a simple graph there are no loops, so \(\neg E(x,x)\) holds. Correct the formula to \(\exists x\exists y\,(x\ne y\land\neg E(x,y))\). A graph on two vertices joined by an edge satisfies the student's formula (choose the same vertex twice), but has no pair of distinct nonadjacent vertices.</p></details>
+<details><summary>11. Delegations and roles</summary><p>(a) \(\binom63\cdot3\cdot2=120\): choose three people and assign the two distinct roles.</p><p>(b) \(6\cdot5\cdot4=120\): choose spokesperson, then recorder, then the remaining member.</p><p>(c) Both methods count each delegation together with its two role assignments exactly once.</p></details>
+<details><summary>12. Multiples</summary><p>There are \(\lfloor60/4\rfloor=15\) multiples of 4 and \(\lfloor60/6\rfloor=10\) multiples of 6. The intersection consists of multiples of \(\operatorname{lcm}(4,6)=12\), of which there are 5. Thus \(15+10-5=20\) integers qualify, and \(60-20=40\) qualify for neither.</p></details>
+<details><summary>13. Every symbol occurs</summary><p>Start with \(3^4\) strings. Let \(A_i\) be the set of strings missing symbol \(i\), for \(i=0,1,2\). Each missing-symbol set has \(2^4\) strings. Each pairwise intersection has \(1^4=1\) string, and the triple intersection is empty because a length-four string cannot use no symbols. Hence
+\[3^4-3\cdot2^4+3\cdot1^4=36.\]
+Alternatively, exactly one symbol occurs twice. Choose it in 3 ways, choose its two positions in \(\binom42\) ways, and order the other symbols in \(2!\) ways: \(3\binom42\,2!=36\).</p></details>
+<details><summary>14. Selecting versus arranging</summary><p>Choose the novels in \(\binom52\) ways and the biography in \(\binom31=3\) ways. Arrange the three distinct chosen books in \(3!\) ways, giving \(\binom52\cdot3\cdot3!=180\). If only the collection matters, omit the arrangement factor: \(\binom52\cdot3=30\).</p></details>
+</section>
+<p class="back-to-top"><a href="#top">↑ Back to top</a></p>
+
+</main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>
